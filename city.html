@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City detail: Degree Days</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="masthead slim">
+  <div class="wrap">
+    <p class="kicker"><a href="index.html">DEGREE DAYS</a></p>
+    <h1 id="cityname">Loading&hellip;</h1>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats" id="stats"></section>
+  <section class="panel">
+    <h2>Daily maximum against normal</h2>
+    <p class="hint">The dark line is each day's maximum. The light band is that day's 2015&ndash;2024 normal.</p>
+    <div id="chart" class="chart tall"></div>
+  </section>
+  <section class="panel">
+    <h2>Rain, day by day</h2>
+    <div id="rain" class="chart"></div>
+  </section>
+  <section class="panel">
+    <h2>The window in numbers</h2>
+    <div class="tablewrap"><table id="detail"><tbody></tbody></table></div>
+  </section>
+  <p class="foot-note"><a href="index.html">&larr; All cities</a> &middot; <a href="method.html">How the numbers are made</a></p>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar</p></footer>
+<script src="assets/app.js"></script>
+<script src="assets/city.js"></script>
+</body>
+</html>

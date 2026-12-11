@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the numbers are made: Degree Days</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="masthead slim">
+  <div class="wrap">
+    <p class="kicker"><a href="index.html">DEGREE DAYS</a></p>
+    <h1>How the numbers are made</h1>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel prose">
+    <h2>Where the data comes from</h2>
+    <p>Daily maximum and minimum temperature and daily rainfall come from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, which serves ERA5 reanalysis. Recent days come from its forecast endpoint's past-days window; the 2015&ndash;2024 baseline comes from its archive endpoint. Open-Meteo data is CC BY 4.0 and the credit is on every page.</p>
+    <p>The baseline is built once by <code>scripts/build_normals.py</code> and stored as <code>data/normals.json</code>: for each city and each calendar day, the ten-year mean of the maximum, the minimum and the rainfall. Rebuilding it rewrites every normal, so it is not part of the daily job.</p>
+
+    <h2>The daily job</h2>
+    <p><code>scripts/ingest.py</code> runs from a GitHub Actions schedule at 08:00 IST. One request covers all twenty cities. The response is merged into <code>data/observations.json</code>, which keeps 400 days per city, so a missed run does not leave a hole. The script then rebuilds <code>data/summary.json</code> over the last 30 complete days and appends to <code>data/runs.json</code>. All three files are committed, which is what makes the numbers survive a restart.</p>
+
+    <h2>The measures</h2>
+    <ul>
+      <li><b>Anomaly</b>: the mean daily maximum over the window minus the mean of the same days' normals, in &deg;C.</li>
+      <li><b>Rain against normal</b>: total rainfall in the window as a percentage of the normals' total. When the normal is zero the page shows a dash, because a percentage of nothing is not a number.</li>
+      <li><b>Cooling days</b>: for each day, how far the mean of the maximum and minimum sat above 24&nbsp;&deg;C, floored at zero, summed over the window. 24&nbsp;&deg;C is a comfort baseline chosen here, not a standard.</li>
+      <li><b>Hot day</b>: a day whose maximum reached 35&nbsp;&deg;C. <b>Wet day</b>: a day with at least 1&nbsp;mm.</li>
+      <li><b>Bands</b> (&plusmn;1&nbsp;&deg;C and &plusmn;2&nbsp;&deg;C for temperature, 80/120/150% for rain) are this project's own thresholds. They are not the India Meteorological Department's categories and should not be read as them.</li>
+    </ul>
+
+    <h2>What this is not</h2>
+    <ul>
+      <li>ERA5 is a grid reanalysis, roughly 25&nbsp;km cells. It is not a station reading and it will not match a local weather station to the decimal.</li>
+      <li>Twenty cities is not India. Large parts of the country, and every rural district, are not represented.</li>
+      <li>A thirty-day window is short. One wet week moves the rainfall percentage a long way.</li>
+      <li>The baseline is ten years, which is short for climate work and long enough to be moved by a single unusual year.</li>
+    </ul>
+    <p class="hint">Numbers on this page come from the committed data files, so they are exactly what the scheduled job last wrote. The scan log on the front page lists every run.</p>
+  </section>
+  <p class="foot-note"><a href="index.html">&larr; Back to the cities</a></p>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar</p></footer>
+<script src="assets/method.js"></script>
+</body>
+</html>

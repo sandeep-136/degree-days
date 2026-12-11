@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degree Days: how hot and how dry India's cities have been</title>
+<meta name="description" content="A daily read of the last 30 days of temperature and rainfall in 20 Indian cities, compared with each city's own 2015-2024 normal. Data from Open-Meteo, rebuilt every morning by a scheduled job.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">DEGREE DAYS</p>
+    <h1>Thirty days in twenty Indian cities</h1>
+    <p class="deck">Every morning a scheduled job pulls the last three months of daily weather for twenty Indian cities and compares the last thirty complete days with each city's own 2015&ndash;2024 normal. The numbers below are that comparison: how much warmer or cooler, how much rain against the usual, and how much cooling the month actually demanded.</p>
+    <p class="meta" id="meta">Loading the latest scan&hellip;</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Temperature against normal</h2>
+      <div class="seg" id="sortseg">
+        <button data-sort="tmax_anomaly" aria-pressed="true">Warmest anomaly</button>
+        <button data-sort="rain_pct" aria-pressed="false">Driest</button>
+        <button data-sort="cdd_pct" aria-pressed="false">Cooling demand</button>
+      </div>
+    </div>
+    <p class="hint">Each bar is the city's mean daily maximum over the window minus its normal for the same dates. Tap a city for its own page.</p>
+    <div id="chart" class="chart"></div>
+  </section>
+
+  <section class="panel">
+    <h2>All twenty cities</h2>
+    <div class="tablewrap"><table id="table"><thead>
+      <tr><th>City</th><th>Mean max</th><th>Normal</th><th>Anomaly</th><th>Rain</th><th>Cooling&nbsp;days</th><th>Hot days</th></tr>
+    </thead><tbody></tbody></table></div>
+    <p class="hint">Hot day: maximum at or above 35&nbsp;&deg;C. Cooling days: the degrees the daily mean sat above 24&nbsp;&deg;C, summed over the window, shown against the normal for the same dates.</p>
+  </section>
+
+  <section class="panel">
+    <h2>The scan log</h2>
+    <p class="hint">Every run of the scheduled job, newest first, with how many city-days it read and any errors.</p>
+    <ul class="log" id="log"></ul>
+  </section>
+
+  <p class="foot-note">Source: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (ERA5 reanalysis, CC BY 4.0). Baselines 2015&ndash;2024. <a href="method.html">How the numbers are made</a> &middot; <a href="https://github.com/sandeep-136/degree-days" target="_blank" rel="noopener">Source code</a></p>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar</p></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
