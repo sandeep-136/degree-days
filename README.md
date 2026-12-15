@@ -68,7 +68,7 @@ data/runs.json               scan log
 tests/                       13 tests, no network
 ```
 
-## Run it locally
+## How to run it
 
 ```bash
 python3 -m pytest tests -q
@@ -79,7 +79,7 @@ python3 -m http.server 8000     # then open http://localhost:8000
 `build_normals.py` is only needed when the baseline years change: it makes 4
 archive requests (5 cities each) and rewrites every normal.
 
-## What this is not
+## Limits
 
 - ERA5 is a grid reanalysis (roughly 25 km cells), not a station reading.
 - Twenty cities is not India.
